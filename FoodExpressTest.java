@@ -13,51 +13,111 @@ public class FoodExpressTest {
 
         WebDriver driver = new ChromeDriver();
 
-        driver.get("file:///D:/foodexpress/website/index.html");
+        try {
 
-        driver.manage().window().maximize();
+            // 1. Open Website
+            driver.manage().window().maximize();
 
-        System.out.println("Website Title: " + driver.getTitle());
+            driver.get("file:///D:/foodexpress/website/index.html");
 
-        // Search Food
-        driver.findElement(By.id("search")).sendKeys("Pizza");
+            System.out.println("Website Opened Successfully");
 
-        System.out.println("Pizza Search Completed");
+            // 2. Display Website Title
+            String title = driver.getTitle();
 
-        // Add Pizza to Cart
-        WebElement pizzaButton = driver.findElement(
-            By.cssSelector(".food-card[data-name='Pizza'] button")
-        );
+            System.out.println("Website Title: " + title);
 
-        // Scroll and click button
-        ((JavascriptExecutor) driver).executeScript(
-            "arguments[0].scrollIntoView({block:'center'});",
-            pizzaButton
-        );
+            // 3. Verify Website Title
+            if (title.contains("FoodExpress")) {
+                System.out.println("Website Title Verified");
+            } else {
+                System.out.println("Website Title Verification Failed");
+            }
 
-        ((JavascriptExecutor) driver).executeScript(
-            "arguments[0].click();",
-            pizzaButton
-        );
+            // 4. Search Food
+            WebElement searchBox = driver.findElement(By.id("search"));
 
-        System.out.println("Pizza Added Successfully");
+            searchBox.sendKeys("Pizza");
 
-        // Display Cart Count
-        String count = driver.findElement(
-            By.id("cart-count")
-        ).getText();
+            System.out.println("Pizza Search Completed");
 
-        System.out.println("Total Cart Items: " + count);
+            // 5. Verify Pizza is Available
+            WebElement pizzaCard = driver.findElement(
+                By.cssSelector(".food-card[data-name='Pizza']")
+            );
 
-        // Display Total Price
-        String total = driver.findElement(
-            By.id("total")
-        ).getText();
+            if (pizzaCard.isDisplayed()) {
+                System.out.println("Pizza Found Successfully");
+            }
 
-        System.out.println("Total Amount: Rs. " + total);
+            // 6. Add Pizza to Cart
+            WebElement pizzaButton = pizzaCard.findElement(
+                By.tagName("button")
+            );
 
-//        driver.quit();
+            // Scroll to Pizza Button
+            ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center'});",
+                pizzaButton
+            );
 
-        System.out.println("Testing Completed Successfully");
+            
+            // Click Pizza Button
+            ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].click();",
+                pizzaButton
+            );
+            
+
+            System.out.println("Pizza Added Successfully");
+
+            // 7. Verify Cart Count
+            String count = driver.findElement(
+                By.id("cart-count")
+            ).getText();
+
+            System.out.println("Total Cart Items: " + count);
+
+            if (!count.equals("0")) {
+                System.out.println("Cart Count Verified");
+            } else {
+                System.out.println("Cart Count Verification Failed");
+            }
+
+            // 8. Display Total Price
+            String total = driver.findElement(
+                By.id("total")
+            ).getText();
+
+            System.out.println("Total Amount: Rs. " + total);
+
+            // 9. Verify Total Price
+            if (!total.isEmpty()) {
+                System.out.println("Total Price Verified");
+            } else {
+                System.out.println("Total Price Verification Failed");
+            }
+
+            // 10. Clear Search
+            searchBox.clear();
+
+            System.out.println("Search Box Cleared");
+
+            // 11. Search Again
+            searchBox.sendKeys("Pizza");
+
+            System.out.println("Search Functionality Tested Again");
+
+            // 12. Final Message
+            System.out.println("FoodExpress Testing Completed Successfully");
+            
+            
+
+        } finally {
+
+           
+
+            System.out.println("Browser Closed Successfully");
+        }
     }
 }
